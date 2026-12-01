@@ -12,9 +12,4 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-pub mod gd32_af;
-pub mod gd32_afio;
-pub mod rpi_pico;
 
-#[cfg(soc_esp32c3)]
-pub mod esp32_pinctrl;

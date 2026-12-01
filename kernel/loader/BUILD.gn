@@ -17,11 +17,7 @@ import("//build/templates/build_template.gni")
 import("//build/toolchain/blueos.gni")
 import("//kernel/scal/features.gni")
 
-_loader_unittest_boards = [
-  "qemu_riscv32",
-  "qemu_riscv64",
-  "qemu_virt64_aarch64",
-]
+_loader_unittest_boards = [ "qemu_riscv64" ]
 _loader_unittest_enabled = !coverage && !profile &&
                            filter_include(_loader_unittest_boards, [ board ]) !=
                            [] && syscall_mode != "linux_abi"
@@ -81,9 +77,6 @@ if (_loader_unittest_enabled) {
       "//libs/librs",
     ]
 
-    if (board == "qemu_virt64_aarch64") {
-      deps += [ "//build/boards/qemu_virt64_aarch64:default_linker_script" ]
-    }
     configs += [ "//build/boards/${board}:kernel_config" ]
     rustflags = [ "--test" ]
     linker_script = default_linker_script

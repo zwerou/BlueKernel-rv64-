@@ -7,6 +7,13 @@
 # 蓝河操作系统内核
 蓝河操作系统内核是 vivo 以 Rust 语言自研的内核，简称蓝河内核，具备安全、轻量、通用的核心特性，支持 POSIX 接口和 Rust std。
 
+> **⚠️ 本仓库是 RV64 单架构拆分线**
+>
+> 从上游 `main`（`33f8a512`）拆出，**仅保留 RISC-V 64 位后端与 `qemu_riscv64` 板级**，已移除 `arm` / `aarch64` / `riscv32` 后端、11 块非 RV64 板级、CMSIS / ESP32 适配层。
+> 拆分范围、删除清单、验证状态与后续路线见 **[SPLIT.md](./SPLIT.md)**。
+> 本线面向 RISC-V S-mode / MMU / 进程隔离方向独立演进，不再跟随上游的多架构支持。
+
+
 ## 技术架构
 具体请查看 vivo 蓝河操作系统官网[内核](https://blueos.vivo.com/kernel)页面。
 

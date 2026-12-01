@@ -79,11 +79,6 @@ fn oops(info: &core::panic::PanicInfo) -> ! {
     {
         semihosting::println!("{}", info);
         semihosting::println!("{}", info.message());
-        #[cfg(any(
-            target_arch = "riscv32",
-            target_arch = "riscv64",
-            target_arch = "aarch64"
-        ))]
         {
             semihosting::println!("---- Begin stack unwinding ----");
             trace_stack();

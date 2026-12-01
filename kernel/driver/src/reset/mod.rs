@@ -12,5 +12,3 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-pub mod gd32_reset;
-pub mod rpi_pico_reset;

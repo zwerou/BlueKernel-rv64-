@@ -12,19 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# RV64-only line: the CMSIS (Arm) and esp_radio_sys (ESP32/RV32) adapters
+# were removed together with the Arm / RV32 backends.
+
 import("//build/templates/build_template.gni")
 import("//build/toolchain/blueos.gni")
 
 group("check_adapter") {
   testonly = true
-  deps = [ "cmsis:run_cmsis_unittest" ]
-  deps += [ "common:run_unittest" ]
+  deps = [ "common:run_unittest" ]
 }
 
 group("check_adapter_by_clippy") {
   testonly = true
-  deps = [ "cmsis:cmsis_adapter_unittest_clippy" ]
-  deps += [
+  deps = [
     "common:blueos_adapter_clippy",
     "common:blueos_adapter_unittest_clippy",
   ]

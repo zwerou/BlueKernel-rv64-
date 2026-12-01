@@ -7,6 +7,13 @@
 # BlueOS Kernel
 BlueOS kernel is written in Rust, featuring security, lightweight, and generality. It is compatible with POSIX interfaces and supports Rust's standard library.
 
+> **⚠️ This repository is the RV64-only split**
+>
+> Split from upstream `main` (`33f8a512`). It keeps **only the RISC-V 64-bit backend and the `qemu_riscv64` board**; the `arm`, `aarch64` and `riscv32` backends, 11 non-RV64 boards, and the CMSIS / ESP32 adapters have been removed.
+> See **[SPLIT.md](./SPLIT.md)** for the removal inventory, validation status and roadmap.
+> This line evolves independently towards RISC-V S-mode / MMU / process isolation.
+
+
 ## Technical Architecture
 For details, please visit the BlueOS official website [kernel](https://blueos.vivo.com/kernel) page.
 

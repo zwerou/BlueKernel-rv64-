@@ -12,15 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-pub mod arm_pl011;
-pub mod cmsdk;
 pub mod dumb;
-#[cfg(any(soc_esp32c3, soc_esp32c6))]
-pub mod esp32_usb_serial;
-#[cfg(soc_gd32e507z)]
-pub mod gd32e5x_uart;
-#[cfg(soc_gd32vw553)]
-pub mod gd32vw55x;
 pub mod ns16x50;
 
 #[derive(Debug, Clone, PartialEq, Eq)]

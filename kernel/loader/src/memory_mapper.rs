@@ -146,9 +146,8 @@ impl MemoryMapper {
         // 4096) specified in program header is not applied here.
         // BlueKernel on AArch64 uses MMU by default, which requires aligning to
         // a page boundary.
-        #[cfg(any(target_arch = "aarch64"))]
-        const ALIGN: usize = 4096;
-        #[cfg(not(any(target_arch = "aarch64")))]
+        // RV64 line keeps the no-paging alignment. Bump this to 4096 once
+        // the kernel grows a real MMU (see the S-mode roadmap).
         const ALIGN: usize = 2 * core::mem::size_of::<usize>();
         let Ok(layout) = Layout::from_size_align(self.total_size()?, ALIGN) else {
             return Err("Illegal memory layout");

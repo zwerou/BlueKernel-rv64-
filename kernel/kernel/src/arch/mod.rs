@@ -12,17 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#[cfg(target_arch = "arm")]
-pub mod arm;
-#[cfg(target_arch = "arm")]
-pub use arm::*;
-
-#[cfg(any(target_arch = "riscv64", target_arch = "riscv32"))]
+//! Architecture backend for the RV64-only line.
+//!
+//! Upstream BlueKernel ships `arm`, `aarch64` and `riscv` backends side by
+//! side and selects one with `#[cfg(target_arch)]`.  This line keeps only
+//! the RISC-V backend and only builds for `riscv64`; the `riscv32` half of
+//! the shared backend has been folded away so the backend can evolve
+//! towards S-mode / MMU without carrying 32-bit constraints.
+#[cfg(target_arch = "riscv64")]
 pub mod riscv;
-#[cfg(any(target_arch = "riscv64", target_arch = "riscv32"))]
+#[cfg(target_arch = "riscv64")]
 pub use riscv::*;
-
-#[cfg(target_arch = "aarch64")]
-pub mod aarch64;
-#[cfg(target_arch = "aarch64")]
-pub use aarch64::*;

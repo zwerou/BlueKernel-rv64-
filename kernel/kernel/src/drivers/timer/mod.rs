@@ -12,11 +12,5 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
 mod riscv_timer;
-#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
 pub use riscv_timer::RiscvTimer;
-#[cfg(target_arch = "aarch64")]
-mod gic;
-#[cfg(target_arch = "aarch64")]
-pub use gic::GenericTimer;

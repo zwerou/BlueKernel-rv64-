@@ -132,11 +132,6 @@ group("check_librs") {
   # "tests/posixtestsuite:run_librs_posix_testsuite",
 }
 
-group("check_librs_linux_emulation") {
-  testonly = true
-  deps = [ "tests/linux_emulation_test:run_librs_linux_emulation" ]
-}
-
 group("check_librs_by_clippy") {
   testonly = true
   deps = [
